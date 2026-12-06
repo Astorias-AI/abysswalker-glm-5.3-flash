@@ -14,11 +14,7 @@ Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sgl
 
 > **Strong apples-to-apples baseline:** Speedups below are measured against an **already-tuned** upstream `lmsysorg/sglang:dev-cu13` (`DRAFT_KV_RING=1`, `fa4` draft attention, `nv_cutedsl` KDA verify, `RustUnifiedTreeCore`, FP8 KV, `HiCache 280`, `k=8`) — not un-tuned defaults.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/agentx_perf_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/agentx_perf_light.png">
-  <img alt="Abysswalker V15.1 vs Tuned Upstream SGLang AgentX c=32 Benchmark" src="assets/agentx_perf_light.png" width="100%">
-</picture>
+<img alt="Abysswalker V15.1 vs Tuned Upstream SGLang AgentX c=32 Benchmark" src="assets/agentx_perf_light.png" width="100%">
 
 | Metric | Tuned Upstream SGLang (`dev-cu13`) | **Abysswalker V15.1** | **vs Tuned Upstream** |
 | --- | ---: | ---: | ---: |
@@ -50,11 +46,7 @@ Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sgl
 
 ## Latency & Custom SM103 Kernel Stack
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/itl_and_kernels_dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/itl_and_kernels_light.png">
-  <img alt="Inter-Token Latency vs Tuned Upstream SGLang and Custom SM103 Kernel Stack" src="assets/itl_and_kernels_light.png" width="100%">
-</picture>
+<img alt="Inter-Token Latency vs Tuned Upstream SGLang and Custom SM103 Kernel Stack" src="assets/itl_and_kernels_light.png" width="100%">
 
 ### 5 Custom Kernel Modules (`kernels/`)
 
@@ -196,7 +188,7 @@ python3 verify/repro_think_transition.py --base http://127.0.0.1:30000 --model g
 .
 ├── install.py                  # Pure-Python idempotent installer (--dry-run / --apply / --check / --revert)
 ├── Dockerfile                  # Standalone public Docker build atop official SGLang CUDA 13
-├── assets/                     # Plotly benchmark & kernel figures (GitHub light/dark theme-adaptive)
+├── assets/                     # Plotly benchmark & kernel figures (white background)
 ├── kernels/                    # All 5 V15.1 SM103 Triton + NVRTC CUDA kernel modules
 │   ├── fused_verify_stats.py
 │   ├── fp8_lm_head.py
