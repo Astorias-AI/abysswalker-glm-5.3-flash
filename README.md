@@ -18,28 +18,27 @@ Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sgl
   <img alt="Abysswalker V15.1 vs Upstream SGLang AgentX c=32 Benchmark" src="assets/agentx_perf_light.png" width="100%">
 </picture>
 
-| Metric | Upstream SGLang (`dev-cu13`) | Lossless KDA (`kda10`) | **Abysswalker V15.1** | **vs Upstream** |
-| --- | ---: | ---: | ---: | ---: |
-| **Active Decode / User (`p50`)** | `104.09 u/s` | `114.63 u/s` | **`197.31 u/s`** | **`1.90×`** |
-| **Active Decode / User (`avg`)** | `109.65 u/s` | `109.43 u/s` | **`197.07 u/s`** | **`1.80×`** |
-| **Active Decode / User (`p99`)** | `337.38 u/s` | `350.30 u/s` | **`690.58 u/s`** | **`2.05×`** |
-| **Interactivity (`p50` / `avg`)** | `78.97 / 93.95 u/s` | `80.10 / 89.79 u/s` | **`137.62 / 159.49 u/s`** | **`1.74×` / `1.70×`** |
-| **Interactivity (`p75` / `p90`)** | `103.89 / 153.30 u/s` | `102.57 / 140.86 u/s` | **`206.68 / 279.88 u/s`** | **`1.99×` / `1.83×`** |
-| **Interactivity (`p99` / `max`)** | `295.11 / 415.47 u/s` | `231.14 / 334.83 u/s` | **`503.53 / 888.73 u/s`** | **`1.71×` / `2.14×`** |
-| **Aggregate Active Decode** | `898.07 tok/s` | `1,020.80 tok/s` | **`1,234.89 tok/s`** | **`+37.5%`** |
-| **Aggregate Output Throughput** | `870.15 tok/s` | `982.40 tok/s` | **`1,114.59 tok/s`** | **`+28.1%`** |
-| **Median ITL (`p50` / `p25`)** | `12.66 / 9.63 ms` | `12.48 / 9.75 ms` | **`7.26 / 4.84 ms`** | **`1.74×` / `1.99×` lower** |
-| **Median TTFT (`p50`)** | `286.50 ms` | `281.80 ms` | **`282.54 ms`** | `-4.0 ms` |
-| **Speculative Accept Len (`τ`)** | `3.61` | `3.85` | **`6.01`** | **`+66.7%`** |
-| **Prefix Cache Hit** | `94.76%` | `94.56%` | **`94.50%`** | `-0.26 pp` |
-| **Completed Requests (900s)** | `1,048` (`0.00%` err) | `1,046` (`0.19%` err) | **`1,154`** (`0.26%` err) | **`+10.1%`** |
+| Metric | Upstream SGLang (`dev-cu13`) | **Abysswalker V15.1** | **vs Upstream** |
+| --- | ---: | ---: | ---: |
+| **Active Decode / User (`p50`)** | `104.09 u/s` | **`197.31 u/s`** | **`1.90×`** |
+| **Active Decode / User (`avg`)** | `109.65 u/s` | **`197.07 u/s`** | **`1.80×`** |
+| **Active Decode / User (`p99`)** | `337.38 u/s` | **`690.58 u/s`** | **`2.05×`** |
+| **Interactivity (`p50` / `avg`)** | `78.97 / 93.95 u/s` | **`137.62 / 159.49 u/s`** | **`1.74×` / `1.70×`** |
+| **Interactivity (`p75` / `p90`)** | `103.89 / 153.30 u/s` | **`206.68 / 279.88 u/s`** | **`1.99×` / `1.83×`** |
+| **Interactivity (`p99` / `max`)** | `295.11 / 415.47 u/s` | **`503.53 / 888.73 u/s`** | **`1.71×` / `2.14×`** |
+| **Aggregate Active Decode** | `898.07 tok/s` | **`1,234.89 tok/s`** | **`+37.5%`** |
+| **Aggregate Output Throughput** | `870.15 tok/s` | **`1,114.59 tok/s`** | **`+28.1%`** |
+| **Median ITL (`p50` / `p25`)** | `12.66 / 9.63 ms` | **`7.26 / 4.84 ms`** | **`1.74×` / `1.99×` lower** |
+| **Median TTFT (`p50`)** | `286.50 ms` | **`282.54 ms`** | `-4.0 ms` |
+| **Speculative Accept Len (`τ`)** | `3.61` | **`6.01`** | **`+66.7%`** |
+| **Prefix Cache Hit** | `94.76%` | **`94.50%`** | `-0.26 pp` |
+| **Completed Requests (900s)** | `1,048` (`0.00%` err) | **`1,154`** (`0.26%` err) | **`+10.1%`** |
 
 <details>
 <summary><b>Benchmark methodology &amp; baseline details</b></summary>
 
 - **Harness:** `agentx-harness==1.0.14` (`c=32`, `warmup=10/lane`, `duration=900s`, `seed=42`, `max_ctx=262144`), single **NVIDIA B300 SXM6 AC** (`275 GiB` VRAM), FP8 KV cache + HiCache (`hicache-size: 280`).
 - **Upstream SGLang (`dev-cu13`):** Official `lmsysorg/sglang:dev-cu13` (commit `291fbfcc`, FlashInfer `0.7.5.post1`) with native `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1`, `fa4` draft attention, `nv_cutedsl` KDA verify, `RustUnifiedTreeCore`, `k=8`, and only the 2-file `compressed-tensors` dynamic per-token NVFP4 weight-loader fix needed to load the checkpoint with valid scales.
-- **Lossless KDA (`kda10`):** SGLang `5007cbd6` + NVRTC KDA fold/verify + draft KV ring + `kda-proj-fuse` + stock lossless DFlash2 (`k=8`).
 - **Abysswalker V15.1:** Full 5-kernel SM103 stack + B300 FlashInfer NVFP4 MoE tactics + Lossless-in-Think / Structured-Think Confirmed Warp + 4-layer multimodal-safe GPU Prompt-Copy (`k=10`).
 
 </details>
