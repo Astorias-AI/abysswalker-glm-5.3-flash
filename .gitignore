@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.env
+*.bak-glm53-v15
+results/
+*.log
+.DS_Store
+Thumbs.db

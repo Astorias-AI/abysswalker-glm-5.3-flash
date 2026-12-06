@@ -1,0 +1,508 @@
+{
+  "_metadata": {
+    "flashinfer_version": "0.7.2",
+    "cuda_version": "13.0",
+    "cublas_version": "13.5.1",
+    "cudnn_version": "92400",
+    "cudnn_frontend_version": "1.32.0",
+    "cutlass_dsl_version": "nvidia-cutlass-dsl-libs-base==4.8.0;nvidia-cutlass-dsl-libs-core==4.8.0;nvidia-cutlass-dsl-libs-cu12==4.8.0;nvidia-cutlass-dsl-libs-cu13==4.8.0;nvidia-cutlass-dsl==4.8.0",
+    "gpu": "NVIDIA B300 SXM6 PC"
+  },
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((1, 4096), (1, 288), (1, 8), (1, 8), (1, 2048), (1, 256), (0,), (1,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      8,
+      54
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((1024, 4096), (1024, 288), (1024, 8), (1024, 8), (1024, 2048), (1024, 256), (0,), (1024,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      64,
+      4
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((128, 4096), (128, 288), (128, 8), (128, 8), (128, 2048), (128, 256), (0,), (128,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      16,
+      110
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((1280, 4096), (1280, 288), (1280, 8), (1280, 8), (1280, 2048), (1280, 256), (0,), (1280,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      64,
+      4
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((1536, 4096), (1536, 288), (1536, 8), (1536, 8), (1536, 2048), (1536, 256), (0,), (1536,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      64,
+      35
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((16, 4096), (16, 288), (16, 8), (16, 8), (16, 2048), (16, 256), (0,), (16,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      16,
+      105
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((16384, 4096), (16384, 288), (16384, 8), (16384, 8), (16384, 2048), (16384, 256), (0,), (16384,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      256,
+      0
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((1792, 4096), (1792, 288), (1792, 8), (1792, 8), (1792, 2048), (1792, 256), (0,), (1792,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      128,
+      20
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((2, 4096), (2, 288), (2, 8), (2, 8), (2, 2048), (2, 256), (0,), (2,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      16,
+      158
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((2048, 4096), (2048, 288), (2048, 8), (2048, 8), (2048, 2048), (2048, 256), (0,), (2048,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      128,
+      22
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((256, 4096), (256, 288), (256, 8), (256, 8), (256, 2048), (256, 256), (0,), (256,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      16,
+      110
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((2560, 4096), (2560, 288), (2560, 8), (2560, 8), (2560, 2048), (2560, 256), (0,), (2560,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      128,
+      28
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((3072, 4096), (3072, 288), (3072, 8), (3072, 8), (3072, 2048), (3072, 256), (0,), (3072,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      128,
+      20
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((32, 4096), (32, 288), (32, 8), (32, 8), (32, 2048), (32, 256), (0,), (32,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      8,
+      55
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((3584, 4096), (3584, 288), (3584, 8), (3584, 8), (3584, 2048), (3584, 256), (0,), (3584,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      256,
+      0
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((4, 4096), (4, 288), (4, 8), (4, 8), (4, 2048), (4, 256), (0,), (4,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      8,
+      40
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((4096, 4096), (4096, 288), (4096, 8), (4096, 8), (4096, 2048), (4096, 256), (0,), (4096,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      256,
+      0
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((512, 4096), (512, 288), (512, 8), (512, 8), (512, 2048), (512, 256), (0,), (512,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      32,
+      113
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((64, 4096), (64, 288), (64, 8), (64, 8), (64, 2048), (64, 256), (0,), (64,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      8,
+      100
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((768, 4096), (768, 288), (768, 8), (768, 8), (768, 2048), (768, 256), (0,), (768,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      32,
+      113
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((8, 4096), (8, 288), (8, 8), (8, 8), (8, 2048), (8, 256), (0,), (8,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      8,
+      34
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('flashinfer::trtllm_fp4_block_scale_moe', 'MoERunner', ((8192, 4096), (8192, 288), (8192, 8), (8192, 8), (8192, 2048), (8192, 256), (0,), (8192,)), ('Module', 8, 288, 288, 0, 17826818, 17826818, 0, 4096, 4096, 2048, 3, True, 0, False, True))": [
+    "MoERunner",
+    [
+      256,
+      0
+    ],
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((1, 1, 64, 512), (1, 1, 2052), (1,), (1, 1, 64, 512), (1,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((1024, 1, 64, 512), (1024, 1, 2052), (1024,), (1024, 1, 64, 512), (1024,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((128, 1, 64, 512), (128, 1, 2052), (128,), (128, 1, 64, 512), (128,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((1280, 1, 64, 512), (1280, 1, 2052), (1280,), (1280, 1, 64, 512), (1280,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((1536, 1, 64, 512), (1536, 1, 2052), (1536,), (1536, 1, 64, 512), (1536,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((16, 1, 64, 512), (16, 1, 2052), (16,), (16, 1, 64, 512), (16,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((1792, 1, 64, 512), (1792, 1, 2052), (1792,), (1792, 1, 64, 512), (1792,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((2, 1, 64, 512), (2, 1, 2052), (2,), (2, 1, 64, 512), (2,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((2048, 1, 64, 512), (2048, 1, 2052), (2048,), (2048, 1, 64, 512), (2048,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((256, 1, 64, 512), (256, 1, 2052), (256,), (256, 1, 64, 512), (256,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((2560, 1, 64, 512), (2560, 1, 2052), (2560,), (2560, 1, 64, 512), (2560,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((3072, 1, 64, 512), (3072, 1, 2052), (3072,), (3072, 1, 64, 512), (3072,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((32, 1, 64, 512), (32, 1, 2052), (32,), (32, 1, 64, 512), (32,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((3584, 1, 64, 512), (3584, 1, 2052), (3584,), (3584, 1, 64, 512), (3584,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((4, 1, 64, 512), (4, 1, 2052), (4,), (4, 1, 64, 512), (4,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((4096, 1, 64, 512), (4096, 1, 2052), (4096,), (4096, 1, 64, 512), (4096,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((512, 1, 64, 512), (512, 1, 2052), (512,), (512, 1, 64, 512), (512,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((64, 1, 64, 512), (64, 1, 2052), (64,), (64, 1, 64, 512), (64,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((768, 1, 64, 512), (768, 1, 2052), (768,), (768, 1, 64, 512), (768,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((8, 1, 64, 512), (8, 1, 2052), (8,), (8, 1, 64, 512), (8,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "('trtllm_batch_decode_mla', 'TrtllmGenMlaDecodeRunner', ((8192, 1, 64, 512), (8192, 1, 2052), (8192,), (8192, 1, 64, 512), (8192,)), (torch.float8_e4m3fn, torch.float8_e4m3fn, torch.bfloat16, 256, 512, 0, 64, 16, 2052, True, True, True, 'bmm1_float', 'bmm2_float', None, None, False, True))": [
+    "TrtllmGenMlaDecodeRunner",
+    -1,
+    [
+      "cuda_graph_profile_replays",
+      1,
+      "l2_cache_policy",
+      "cold"
+    ]
+  ],
+  "_generation": "592355f76d3d440606a722f4d88e34e9c2a6a1c6bd37fed9fc1fe607a9c8c065"
+}

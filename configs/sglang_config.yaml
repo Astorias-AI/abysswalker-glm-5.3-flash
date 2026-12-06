@@ -1,0 +1,65 @@
+# Canonical SGLang serving config for GLM-5.3-Flash NVFP4 + DFlash2 Turbo V15.1 on 1x NVIDIA B300 (SM103)
+#
+# Launch with:
+#   set -a && source configs/turbo_v15.1.env && set +a
+#   python3 -m sglang.launch_server \
+#     --config configs/sglang_config.yaml \
+#     --model-path /path/to/GLM-5.3-Flash-NVFP4 \
+#     --speculative-draft-model-path /path/to/GLM-5.3-Flash-DFlash2
+#
+# Or use the convenience launcher:
+#   MODEL_PATH=/path/to/GLM-5.3-Flash-NVFP4 DRAFT_PATH=/path/to/GLM-5.3-Flash-DFlash2 bash scripts/serve.sh
+
+trust-remote-code: true
+dtype: bfloat16
+host: 0.0.0.0
+port: 30000
+served-model-name: glm-5.3-flash
+enable-metrics: true
+
+# Quantization & attention/MoE backends (B300 SM103)
+kv-cache-dtype: fp8_e4m3
+dsa-prefill-backend: trtllm
+dsa-decode-backend: trtllm
+moe-runner-backend: flashinfer_trtllm
+disable-shared-experts-fusion: true
+
+# DFlash2 speculative decoding (V15.1: k=10 + FA4 draft attention + ReplaySSM verify)
+speculative-algorithm: DFLASH
+speculative-num-draft-tokens: 10
+speculative-draft-attention-backend: fa4
+speculative-draft-window-size: 2048
+enable-linear-replayssm-spec: true
+
+# CUDA graphs & memory layout (1..32 exact decode/verify capture eliminates padded-batch NaNs)
+cuda-graph-backend-prefill: breakable
+cuda-graph-bs-decode: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+mem-fraction-static: 0.9
+max-mamba-cache-size: 168
+mamba-radix-cache-strategy: extra_buffer_lazy
+mamba-max-states-per-path: 2
+radix-eviction-policy: gds
+hybrid-cache-checkpoints-level: 3
+
+# Concurrency, scheduling, and HiCache
+# Note: hicache-size=280 uses ~288 GB pinned host RAM (tuned for ~340 GiB B300 VMs).
+# Lower --hicache-size (e.g., 120 or 170) on hosts with less system RAM.
+max-running-requests: 32
+max-queued-requests: 32
+chunked-prefill-size: 16384
+schedule-policy: hrrn
+schedule-conservativeness: 1.5
+prefill-decode-interval: 1
+prefill-decode-interval-min-bs: 0
+enable-hierarchical-cache: true
+hicache-size: 280
+enable-cache-report: true
+
+# Serving UX, multimodal CPU safety, and fast startup
+stream-response-default-include-usage: true
+image-processor-backend: pil
+warmups: prefill_shapes
+reasoning-parser: auto
+tool-call-parser: auto
+weight-loader-prefetch-checkpoints: true
+weight-loader-prefetch-num-threads: 16
