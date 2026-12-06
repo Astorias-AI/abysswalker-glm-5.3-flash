@@ -4,21 +4,23 @@
 
 Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sglang) in one command (`python3 install.py --apply`), supports byte-exact rollback (`--revert`), and ships with a one-flag **100% Exact Lossless Mode (`TVD=0`)** that keeps every SM103 kernel active.
 
-| Active Decode / User | Per-User Interactivity | Verify Control Plane | Target GPU KV Pool |
-| :---: | :---: | :---: | :---: |
-| **`1.90×` p50 · `2.05×` p99**<br>`104 → 197` / `337 → 691 u/s` | **`1.74×` p50 · `2.14×` max**<br>`79 → 138` / `415 → 889 u/s` | **`18.0×` faster**<br>`8.78 → 0.488 ms/step` | **`2.62×` capacity**<br>`1.82M → 4.77M tokens` |
+| Active Decode / User | Per-User Interactivity | Aggregate Active Decode | Verify Control Plane | Target GPU KV Pool |
+| :---: | :---: | :---: | :---: | :---: |
+| **`1.90×` p50 · `2.05×` p99**<br>`104 → 197` / `337 → 691 u/s` | **`1.74×` p50 · `1.99×` p75 · `2.14×` max**<br>`79 → 138` / `104 → 207` / `415 → 889 u/s` | **`+37.5%` throughput**<br>`898 → 1,235 tok/s` (`c=32`) | **`18.0×` faster**<br>`8.78 → 0.488 ms/step` | **`2.62×` capacity**<br>`1.82M → 4.77M tokens` |
 
 ---
 
-## Performance (1× NVIDIA B300 SXM6 AC, 900s AgentX `c=32`)
+## Performance vs Tuned Upstream SGLang (1× NVIDIA B300 SXM6 AC, 900s AgentX `c=32`)
+
+> **Strong apples-to-apples baseline:** Speedups below are measured against an **already-tuned** upstream `lmsysorg/sglang:dev-cu13` (`DRAFT_KV_RING=1`, `fa4` draft attention, `nv_cutedsl` KDA verify, `RustUnifiedTreeCore`, FP8 KV, `HiCache 280`, `k=8`) — not un-tuned defaults.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/agentx_perf_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/agentx_perf_light.png">
-  <img alt="Abysswalker V15.1 vs Upstream SGLang AgentX c=32 Benchmark" src="assets/agentx_perf_light.png" width="100%">
+  <img alt="Abysswalker V15.1 vs Tuned Upstream SGLang AgentX c=32 Benchmark" src="assets/agentx_perf_light.png" width="100%">
 </picture>
 
-| Metric | Upstream SGLang (`dev-cu13`) | **Abysswalker V15.1** | **vs Upstream** |
+| Metric | Tuned Upstream SGLang (`dev-cu13`) | **Abysswalker V15.1** | **vs Tuned Upstream** |
 | --- | ---: | ---: | ---: |
 | **Active Decode / User (`p50`)** | `104.09 u/s` | **`197.31 u/s`** | **`1.90×`** |
 | **Active Decode / User (`avg`)** | `109.65 u/s` | **`197.07 u/s`** | **`1.80×`** |
@@ -30,16 +32,17 @@ Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sgl
 | **Aggregate Output Throughput** | `870.15 tok/s` | **`1,114.59 tok/s`** | **`+28.1%`** |
 | **Median ITL (`p50` / `p25`)** | `12.66 / 9.63 ms` | **`7.26 / 4.84 ms`** | **`1.74×` / `1.99×` lower** |
 | **Median TTFT (`p50`)** | `286.50 ms` | **`282.54 ms`** | `-4.0 ms` |
-| **Speculative Accept Len (`τ`)** | `3.61` | **`6.01`** | **`+66.7%`** |
+| **Speculative Accept Len (`τ`)** | `3.61` | **`6.01`** | **`+66.5%`** |
 | **Prefix Cache Hit** | `94.76%` | **`94.50%`** | `-0.26 pp` |
 | **Completed Requests (900s)** | `1,048` (`0.00%` err) | **`1,154`** (`0.26%` err) | **`+10.1%`** |
 
 <details>
-<summary><b>Benchmark methodology &amp; baseline details</b></summary>
+<summary><b>Benchmark methodology, tuned baseline details &amp; run-to-run variance</b></summary>
 
 - **Harness:** `agentx-harness==1.0.14` (`c=32`, `warmup=10/lane`, `duration=900s`, `seed=42`, `max_ctx=262144`), single **NVIDIA B300 SXM6 AC** (`275 GiB` VRAM), FP8 KV cache + HiCache (`hicache-size: 280`).
-- **Upstream SGLang (`dev-cu13`):** Official `lmsysorg/sglang:dev-cu13` (commit `291fbfcc`, FlashInfer `0.7.5.post1`) with native `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1`, `fa4` draft attention, `nv_cutedsl` KDA verify, `RustUnifiedTreeCore`, `k=8`, and only the 2-file `compressed-tensors` dynamic per-token NVFP4 weight-loader fix needed to load the checkpoint with valid scales.
-- **Abysswalker V15.1:** Full 5-kernel SM103 stack + B300 FlashInfer NVFP4 MoE tactics + Lossless-in-Think / Structured-Think Confirmed Warp + 4-layer multimodal-safe GPU Prompt-Copy (`k=10`).
+- **Tuned Upstream SGLang (`dev-cu13`):** Official `lmsysorg/sglang:dev-cu13` (commit `291fbfcc`, FlashInfer `0.7.5.post1`) running our production config with native `SGLANG_ENABLE_DFLASH_DRAFT_KV_RING=1`, `fa4` draft attention, `nv_cutedsl` KDA verify, `RustUnifiedTreeCore`, FP8 KV cache, `hicache-size: 280`, `k=8`, and only the 2-file `compressed-tensors` dynamic per-token NVFP4 weight-loader fix needed to load the checkpoint with valid scales.
+- **Abysswalker V15.1:** Full 5-kernel SM103 stack + B300 FlashInfer NVFP4 MoE tactics + Lossless-in-Think / Structured-Think Confirmed Warp + 4-layer multimodal-safe GPU Prompt-Copy (`k=10`). Across the 900s run, V15.1 processed `103.63M` prompt tokens at `326.6K tok/s` active prefill (`635.0K tok/s` p90) and reached `1,735.5 tok/s` (`133.5 u/s`, `25.50 ms/step`, `0` eager steps) on the `c=13` coding burst probe.
+- **Run-to-run stochastic variance (`T=1.0`):** Across two full 900s AgentX runs with identical decode kernels (`v15` pre-multimodal-fix & `v15.1`, verify steps within `0.35%`: `183,729` vs `183,075`), observed bands vs Tuned Upstream were: Active Decode / User `p50` **`197.3–206.1 u/s` (`1.90×–1.98×`)**, `p99` **`607.7–690.6 u/s` (`1.80×–2.05×`)**, Interactivity `p50` **`137.6–148.5 u/s` (`1.74×–1.88×`)**, `avg` **`159.5–164.8 u/s` (`1.70×–1.75×`)**, `p50` ITL **`6.72–7.26 ms` (`1.74×–1.88×` lower)**, Aggregate Active Decode **`1,235–1,259 tok/s` (`+37.5%–40.2%`)**, and `τ = 6.01–6.16`. Table rows and figures report the exact single-run `V15.1` receipts.
 
 </details>
 
@@ -50,7 +53,7 @@ Installs cleanly over stock upstream [SGLang](https://github.com/sgl-project/sgl
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/itl_and_kernels_dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/itl_and_kernels_light.png">
-  <img alt="Inter-Token Latency Quantiles and Custom SM103 Kernel Stack" src="assets/itl_and_kernels_light.png" width="100%">
+  <img alt="Inter-Token Latency vs Tuned Upstream SGLang and Custom SM103 Kernel Stack" src="assets/itl_and_kernels_light.png" width="100%">
 </picture>
 
 ### 5 Custom Kernel Modules (`kernels/`)
